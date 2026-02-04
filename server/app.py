@@ -22,7 +22,7 @@ def index():
 @app.before_request
 def check_if_logged_in():
 
-    allowed_ep = ["login", "logout", "users"]
+    allowed_ep = ["login", "logout", "users", "index", "check_session", "static"]
 
     if not session.get("user_id") and request.endpoint not in allowed_ep:
         response = make_response({"error": "Unauthorized"}, 401)
